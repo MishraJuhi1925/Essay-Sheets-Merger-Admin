@@ -113,21 +113,25 @@ const DataTable = ({ district, schoolCode, searchText }) => {
 
   return (
     <div>
-      <div style={{ marginBottom: 16, display: 'flex', gap: '16px' }}>
+      <div style={{ marginBottom: 16, display: 'flex', gap: '8px', width: '100%' }}>
         <Button 
+          style={{ flex: 1, overflow: 'hidden' }}
           type="primary" 
+          size="middle"
           icon={<DownloadOutlined />} 
           disabled={selectedRowKeys.length === 0}
           onClick={handleDownloadSelected}
         >
-          Download Selected ({selectedRowKeys.length})
+          Selected ({selectedRowKeys.length})
         </Button>
         <Button 
-          icon={<CloudDownloadOutlined />} 
+          style={{ flex: 1, overflow: 'hidden' }}
+          size="middle"
+          icon={<DownloadOutlined />} 
           disabled={filteredData.length === 0}
           onClick={handleDownloadAll}
         >
-          Download All ({filteredData.length})
+          All ({filteredData.length})
         </Button>
       </div>
       <Table 

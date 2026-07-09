@@ -44,15 +44,11 @@ const FilterToolbar = ({
       paddingBottom: '16px',
       borderBottom: '1px solid #f0f0f0'
     }}>
-      <Space size="middle" wrap>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <FilterOutlined style={{ color: '#8c8c8c' }} />
-          <Text strong style={{ color: '#595959' }}>Filters:</Text>
-        </div>
+      <div style={{ display: 'flex', width: '100%', gap: '8px' }}>
         <Select
           showSearch
-          style={{ width: 220 }}
-          placeholder="Select a District"
+          style={{ flex: 1, minWidth: 0 }}
+          placeholder="District"
           optionFilterProp="children"
           onChange={handleDistrictChange}
           value={selectedDistrict}
@@ -65,8 +61,8 @@ const FilterToolbar = ({
 
         <Select
           showSearch
-          style={{ width: 220 }}
-          placeholder="Select School Code"
+          style={{ flex: 1, minWidth: 0 }}
+          placeholder="School Code"
           optionFilterProp="children"
           onChange={setSelectedSchoolCode}
           value={selectedSchoolCode}
@@ -77,15 +73,15 @@ const FilterToolbar = ({
             <Option key={code} value={code}>{code}</Option>
           ))}
         </Select>
-      </Space>
+      </div>
 
-      <div style={{ flex: '1 1 auto', display: 'flex', justifyContent: 'flex-end' }}>
+      <div style={{ flex: '1 1 100%', display: 'flex', justifyContent: 'flex-start', marginTop: '8px' }}>
         <Search
           placeholder="Search by name or code..."
           allowClear
           enterButton={<SearchOutlined />}
           onSearch={onSearch}
-          style={{ maxWidth: 350 }}
+          style={{ width: '100%', maxWidth: 350 }}
         />
       </div>
     </div>
