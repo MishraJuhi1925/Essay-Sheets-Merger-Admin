@@ -32,8 +32,8 @@ const AppLayout = ({ onLogout }) => {
           <Text strong style={{ fontSize: '18px', color: '#1f1f1f', letterSpacing: '0.5px' }}>Hello, Admin</Text>
         </div>
         
-        <div style={{ flex: 1, display: 'flex', justifyContent: 'center' }}>
-          <Title level={4} style={{ marginBottom: 0, color: '#389e0d', fontWeight: 700, letterSpacing: '1px' }}>
+        <div style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+          <Title level={5} style={{ margin: 0, color: '#389e0d', fontWeight: 700, letterSpacing: '1px', textAlign: 'center' }}>
             ESSAY SHEETS MERGER
           </Title>
         </div>
@@ -80,7 +80,7 @@ const AppLayout = ({ onLogout }) => {
       </Content>
 
       <Footer style={{ textAlign: 'center', color: '#8c8c8c', padding: '24px 50px 48px' }}>
-        Dashboard Portal ©{new Date().getFullYear()} Designed with Premium React UI
+        Dashboard Portal © 2026
       </Footer>
     </Layout>
   );

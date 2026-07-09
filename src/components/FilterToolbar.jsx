@@ -51,7 +51,6 @@ const FilterToolbar = ({
         </div>
         <Select
           showSearch
-          size="large"
           style={{ width: 220 }}
           placeholder="Select a District"
           optionFilterProp="children"
@@ -66,7 +65,6 @@ const FilterToolbar = ({
 
         <Select
           showSearch
-          size="large"
           style={{ width: 220 }}
           placeholder="Select School Code"
           optionFilterProp="children"
@@ -86,7 +84,6 @@ const FilterToolbar = ({
           placeholder="Search by name or code..."
           allowClear
           enterButton={<SearchOutlined />}
-          size="large"
           onSearch={onSearch}
           style={{ maxWidth: 350 }}
         />

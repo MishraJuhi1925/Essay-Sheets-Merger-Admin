@@ -30,7 +30,6 @@ const LoginPage = ({ onLogin }) => {
           name="login_form"
           initialValues={{ remember: true }}
           onFinish={onFinish}
-          size="large"
           layout="vertical"
         >
           <Form.Item

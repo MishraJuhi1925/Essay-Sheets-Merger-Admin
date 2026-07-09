@@ -78,8 +78,9 @@ const DataTable = ({ district, schoolCode, searchText }) => {
     {
       title: 'Action',
       key: 'action',
+      align: 'center',
       render: (_, record) => (
-        <Space size="middle">
+        <Space size="middle" style={{ display: 'flex', justifyContent: 'center' }}>
           <Button 
             type="primary" 
             ghost 

@@ -13,6 +13,7 @@ function App() {
           colorPrimary: '#1677ff',
           fontFamily: '"Inter", "Roboto", "Helvetica Neue", sans-serif',
           borderRadius: 8,
+          fontSize: 13,
         },
         components: {
           Layout: {
