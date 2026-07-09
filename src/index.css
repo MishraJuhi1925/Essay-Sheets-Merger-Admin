@@ -1,9 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
   font-family: 'Inter', sans-serif;
   background-color: #f3f5f8;
   background-image: radial-gradient(circle at 50% -20%, #ffffff 0%, #f3f5f8 80%);
@@ -38,6 +41,41 @@ body {
 .app-layout {
   min-height: 100vh;
   background: transparent !important;
+  overflow-x: hidden;
+}
+
+/* Custom Header responsive styles */
+.custom-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 0 40px !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 100 !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(0,0,0,0.04) !important;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.02) !important;
+}
+
+@media (max-width: 768px) {
+  .custom-header {
+    padding: 0 16px !important;
+  }
+  .header-left {
+    display: none !important;
+  }
+  .header-center {
+    flex: 2 !important;
+    justify-content: flex-start !important;
+  }
+  .header-right {
+    flex: 1 !important;
+  }
+  .main-content {
+    padding: 16px 12px !important;
+  }
 }
 
 /* Main Content */

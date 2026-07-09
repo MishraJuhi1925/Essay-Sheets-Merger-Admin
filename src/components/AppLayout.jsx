@@ -15,30 +15,18 @@ const AppLayout = ({ onLogout }) => {
 
   return (
     <Layout className="app-layout">
-      <Header style={{ 
-        display: 'flex',
-        justifyContent: 'space-between', 
-        alignItems: 'center',
-        padding: '0 40px', 
-        position: 'sticky',
-        top: 0,
-        zIndex: 100,
-        background: 'rgba(255, 255, 255, 0.85)',
-        backdropFilter: 'blur(12px)',
-        borderBottom: '1px solid rgba(0,0,0,0.04)',
-        boxShadow: '0 4px 30px rgba(0,0,0,0.02)'
-      }}>
-        <div style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
+      <Header className="custom-header">
+        <div className="header-left" style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
           <Text strong style={{ fontSize: '18px', color: '#1f1f1f', letterSpacing: '0.5px' }}>Hello, Admin</Text>
         </div>
         
-        <div style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+        <div className="header-center" style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
           <Title level={5} style={{ margin: 0, color: '#389e0d', fontWeight: 700, letterSpacing: '1px', textAlign: 'center' }}>
             ESSAY SHEETS MERGER
           </Title>
         </div>
 
-        <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-end' }}>
+        <div className="header-right" style={{ flex: 1, display: 'flex', justifyContent: 'flex-end' }}>
           <Button type="primary" danger icon={<LogoutOutlined />} onClick={onLogout}>
             Logout
           </Button>

@@ -1,10 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ConfigProvider } from 'antd';
 import AppLayout from './components/AppLayout';
 import LoginPage from './components/LoginPage';
 
 function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(() => {
+    return localStorage.getItem('isAuthenticated') === 'true';
+  });
+
+  const handleLogin = () => {
+    localStorage.setItem('isAuthenticated', 'true');
+    setIsAuthenticated(true);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('isAuthenticated');
+    setIsAuthenticated(false);
+  };
 
   return (
     <ConfigProvider
@@ -27,9 +39,9 @@ function App() {
       }}
     >
       {isAuthenticated ? (
-        <AppLayout onLogout={() => setIsAuthenticated(false)} />
+        <AppLayout onLogout={handleLogout} />
       ) : (
-        <LoginPage onLogin={() => setIsAuthenticated(true)} />
+        <LoginPage onLogin={handleLogin} />
       )}
     </ConfigProvider>
   );
