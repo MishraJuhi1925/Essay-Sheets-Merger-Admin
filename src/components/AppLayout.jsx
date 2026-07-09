@@ -18,6 +18,7 @@ const AppLayout = ({ onLogout }) => {
   const handleSearchClick = () => {
     setAppliedDistrict(draftDistrict);
     setAppliedSchoolCode(draftSchoolCode);
+    setSelectedBarcode(null);
   };
 
   return (
