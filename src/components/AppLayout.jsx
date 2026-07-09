@@ -9,9 +9,16 @@ const { Header, Content, Footer } = Layout;
 const { Title, Text } = Typography;
 
 const AppLayout = ({ onLogout }) => {
-  const [selectedDistrict, setSelectedDistrict] = useState(null);
-  const [selectedSchoolCode, setSelectedSchoolCode] = useState(null);
-  const [searchText, setSearchText] = useState('');
+  const [draftDistrict, setDraftDistrict] = useState(null);
+  const [draftSchoolCode, setDraftSchoolCode] = useState(null);
+  const [appliedDistrict, setAppliedDistrict] = useState(null);
+  const [appliedSchoolCode, setAppliedSchoolCode] = useState(null);
+  const [selectedBarcode, setSelectedBarcode] = useState(null);
+
+  const handleSearchClick = () => {
+    setAppliedDistrict(draftDistrict);
+    setAppliedSchoolCode(draftSchoolCode);
+  };
 
   return (
     <Layout className="app-layout">
@@ -49,19 +56,21 @@ const AppLayout = ({ onLogout }) => {
         }}>
           {/* Toolbar containing filters and search */}
           <FilterToolbar 
-            selectedDistrict={selectedDistrict}
-            setSelectedDistrict={setSelectedDistrict}
-            selectedSchoolCode={selectedSchoolCode}
-            setSelectedSchoolCode={setSelectedSchoolCode}
-            onSearch={setSearchText}
+            draftDistrict={draftDistrict}
+            setDraftDistrict={setDraftDistrict}
+            draftSchoolCode={draftSchoolCode}
+            setDraftSchoolCode={setDraftSchoolCode}
+            selectedBarcode={selectedBarcode}
+            setSelectedBarcode={setSelectedBarcode}
+            onSearchClick={handleSearchClick}
           />
           
           <div style={{ marginTop: '24px' }}>
             {/* Data Table */}
             <DataTable 
-              district={selectedDistrict}
-              schoolCode={selectedSchoolCode}
-              searchText={searchText}
+              district={appliedDistrict}
+              schoolCode={appliedSchoolCode}
+              barcode={selectedBarcode}
             />
           </div>
         </div>

@@ -1,9 +1,9 @@
 import React from 'react';
-import { Select, Input, Space, Typography } from 'antd';
+import { Select, Space, Typography, Button } from 'antd';
 import { SearchOutlined, FilterOutlined } from '@ant-design/icons';
+import { allData } from '../utils/mockData';
 
 const { Option } = Select;
-const { Search } = Input;
 const { Text } = Typography;
 
 // Mock Data
@@ -20,19 +20,21 @@ const schoolCodesByDistrict = {
 };
 
 const FilterToolbar = ({ 
-  selectedDistrict, 
-  setSelectedDistrict, 
-  selectedSchoolCode, 
-  setSelectedSchoolCode,
-  onSearch 
+  draftDistrict, 
+  setDraftDistrict, 
+  draftSchoolCode, 
+  setDraftSchoolCode,
+  selectedBarcode,
+  setSelectedBarcode,
+  onSearchClick
 }) => {
   
   const handleDistrictChange = (value) => {
-    setSelectedDistrict(value);
-    setSelectedSchoolCode(null); // Reset school code when district changes
+    setDraftDistrict(value);
+    setDraftSchoolCode(null);
   };
 
-  const availableSchoolCodes = selectedDistrict ? schoolCodesByDistrict[selectedDistrict] : [];
+  const availableSchoolCodes = draftDistrict ? schoolCodesByDistrict[draftDistrict] : [];
 
   return (
     <div style={{ 
@@ -51,7 +53,7 @@ const FilterToolbar = ({
           placeholder="District"
           optionFilterProp="children"
           onChange={handleDistrictChange}
-          value={selectedDistrict}
+          value={draftDistrict}
           allowClear
         >
           {districts.map(d => (
@@ -64,25 +66,35 @@ const FilterToolbar = ({
           style={{ flex: 1, minWidth: 0 }}
           placeholder="School Code"
           optionFilterProp="children"
-          onChange={setSelectedSchoolCode}
-          value={selectedSchoolCode}
-          disabled={!selectedDistrict}
+          onChange={setDraftSchoolCode}
+          value={draftSchoolCode}
+          disabled={!draftDistrict}
           allowClear
         >
           {availableSchoolCodes?.map(code => (
             <Option key={code} value={code}>{code}</Option>
           ))}
         </Select>
+        
+        <Button type="primary" icon={<SearchOutlined />} onClick={onSearchClick}>
+          Search
+        </Button>
       </div>
 
       <div style={{ flex: '1 1 100%', display: 'flex', justifyContent: 'flex-start', marginTop: '8px' }}>
-        <Search
-          placeholder="Search by name or code..."
-          allowClear
-          enterButton={<SearchOutlined />}
-          onSearch={onSearch}
+        <Select
+          showSearch
           style={{ width: '100%', maxWidth: 350 }}
-        />
+          placeholder="Search by Barcode..."
+          optionFilterProp="children"
+          onChange={setSelectedBarcode}
+          value={selectedBarcode}
+          allowClear
+        >
+          {allData.map(item => (
+            <Option key={item.key} value={item.barcode}>{item.barcode} ({item.code})</Option>
+          ))}
+        </Select>
       </div>
     </div>
   );

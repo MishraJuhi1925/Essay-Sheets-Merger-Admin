@@ -4,44 +4,29 @@ import { EyeOutlined, DownloadOutlined, CloudDownloadOutlined } from '@ant-desig
 
 const { Link } = Typography;
 
-// Mock Data Generation
-const generateData = () => {
-  const data = [];
-  const districts = ['Patna', 'Gaya', 'Muzaffarpur'];
-  for (let i = 1; i <= 50; i++) {
-    const district = districts[Math.floor(Math.random() * districts.length)];
-    const prefix = district === 'Patna' ? 'PTN' : district === 'Gaya' ? 'GYA' : 'MZP';
-    data.push({
-      key: i.toString(),
-      district: district,
-      code: `${prefix}-00${(i % 5) + 1}`,
-      barcode1: `BC1-${10000 + i * 7}`,
-      barcode2: `BC2-${90000 - i * 3}`,
-      pdfUrl: `https://example.com/downloads/school-${i}-report.pdf`,
-    });
-  }
-  return data;
-};
+import { allData } from '../utils/mockData';
+import pdfFile from '../../barcode.pdf';
+import JSZip from 'jszip';
+import { saveAs } from 'file-saver';
 
-const allData = generateData();
-
-const DataTable = ({ district, schoolCode, searchText }) => {
+const DataTable = ({ district, schoolCode, barcode }) => {
   const [selectedRowKeys, setSelectedRowKeys] = useState([]);
 
   // Filtering Logic based on props
   const filteredData = useMemo(() => {
+    // Show no data initially until a search is performed
+    if (!district && !schoolCode && !barcode) {
+      return [];
+    }
+
     return allData.filter(item => {
       const matchDistrict = district ? item.district.toLowerCase() === district.toLowerCase() : true;
       const matchCode = schoolCode ? item.code === schoolCode : true;
-      const matchSearch = searchText 
-        ? item.code.toLowerCase().includes(searchText.toLowerCase()) || 
-          item.barcode1.toLowerCase().includes(searchText.toLowerCase()) ||
-          item.barcode2.toLowerCase().includes(searchText.toLowerCase())
-        : true;
+      const matchBarcode = barcode ? item.barcode === barcode : true;
         
-      return matchDistrict && matchCode && matchSearch;
+      return matchDistrict && matchCode && matchBarcode;
     });
-  }, [district, schoolCode, searchText]);
+  }, [district, schoolCode, barcode]);
 
   const onSelectChange = (newSelectedRowKeys) => {
     setSelectedRowKeys(newSelectedRowKeys);
@@ -66,14 +51,9 @@ const DataTable = ({ district, schoolCode, searchText }) => {
       sorter: (a, b) => a.code.localeCompare(b.code),
     },
     {
-      title: 'Barcode-1',
-      dataIndex: 'barcode1',
-      key: 'barcode1',
-    },
-    {
-      title: 'Barcode-2',
-      dataIndex: 'barcode2',
-      key: 'barcode2',
+      title: 'Barcode',
+      dataIndex: 'barcode',
+      key: 'barcode',
     },
     {
       title: 'Action',
@@ -85,14 +65,14 @@ const DataTable = ({ district, schoolCode, searchText }) => {
             type="primary" 
             ghost 
             icon={<EyeOutlined />} 
-            href={record.pdfUrl} 
+            href={pdfFile} 
             target="_blank"
           >
             View
           </Button>
           <Button 
             icon={<DownloadOutlined />} 
-            href={record.pdfUrl} 
+            href={pdfFile} 
             target="_blank" 
             download
           >
@@ -103,12 +83,38 @@ const DataTable = ({ district, schoolCode, searchText }) => {
     }
   ];
 
+  const generateZip = async (rows, zipName) => {
+    const hide = message.loading(`Preparing ${zipName}...`, 0);
+    try {
+      const zip = new JSZip();
+      
+      const response = await fetch(pdfFile);
+      const blob = await response.blob();
+      
+      rows.forEach(row => {
+        zip.file(`${row.barcode}.pdf`, blob);
+      });
+      
+      const content = await zip.generateAsync({ type: 'blob' });
+      saveAs(content, zipName);
+      hide();
+      message.success(`${zipName} downloaded successfully!`);
+    } catch (error) {
+      console.error(error);
+      hide();
+      message.error('Failed to generate ZIP file.');
+    }
+  };
+
   const handleDownloadSelected = () => {
-    message.success(`Downloading ${selectedRowKeys.length} selected file(s)...`);
+    if (selectedRowKeys.length === 0) return;
+    const selectedRows = filteredData.filter(item => selectedRowKeys.includes(item.key));
+    generateZip(selectedRows, 'Selected_Documents.zip');
   };
 
   const handleDownloadAll = () => {
-    message.success(`Downloading all ${filteredData.length} file(s)...`);
+    if (filteredData.length === 0) return;
+    generateZip(filteredData, 'All_Documents.zip');
   };
 
   return (
