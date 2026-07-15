@@ -1,11 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import { Table, Button, Space, Typography, message } from 'antd';
 import { EyeOutlined, DownloadOutlined, CloudDownloadOutlined } from '@ant-design/icons';
+import { Table, Button, Space, Typography, message, Tooltip } from 'antd';
 
 const { Link } = Typography;
 
-import { allData } from '../utils/mockData';
-import pdfFile from '../../barcode.pdf';
+import finalData from '../../showcase/final.json';
 import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
 
@@ -14,19 +13,18 @@ const DataTable = ({ district, schoolCode, barcode }) => {
 
   // Filtering Logic based on props
   const filteredData = useMemo(() => {
-    // Show no data initially until a search is performed
-    if (!district && !schoolCode && !barcode) {
-      return [];
-    }
-
-    return allData.filter(item => {
-      const matchDistrict = district ? item.district.toLowerCase() === district.toLowerCase() : true;
-      const matchCode = schoolCode ? item.code === schoolCode : true;
-      const matchBarcode = barcode ? item.barcode === barcode : true;
-        
-      return matchDistrict && matchCode && matchBarcode;
+    const dataWithKeys = finalData.map(item => ({ ...item, key: item.id }));
+    
+    return dataWithKeys.filter(item => {
+      if (barcode) {
+        const searchVal = barcode.toLowerCase();
+        const matchRef = item.ref_no && item.ref_no.toLowerCase().includes(searchVal);
+        const matchMeta = item.meta_detail && item.meta_detail.toLowerCase().includes(searchVal);
+        return matchRef || matchMeta;
+      }
+      return true;
     });
-  }, [district, schoolCode, barcode]);
+  }, [barcode]);
 
   const onSelectChange = (newSelectedRowKeys) => {
     setSelectedRowKeys(newSelectedRowKeys);
@@ -39,21 +37,27 @@ const DataTable = ({ district, schoolCode, barcode }) => {
 
   const columns = [
     {
-      title: 'District',
-      dataIndex: 'district',
-      key: 'district',
-      sorter: (a, b) => a.district.localeCompare(b.district),
+      title: 'File No',
+      dataIndex: 'ref_no',
+      key: 'ref_no',
+      sorter: (a, b) => a.ref_no.localeCompare(b.ref_no),
     },
     {
-      title: 'School Code',
-      dataIndex: 'code',
-      key: 'code',
-      sorter: (a, b) => a.code.localeCompare(b.code),
+      title: 'Total Pages',
+      dataIndex: 'total_pages',
+      key: 'total_pages',
     },
     {
-      title: 'Barcode',
-      dataIndex: 'barcode',
-      key: 'barcode',
+      title: 'Meta Detail',
+      dataIndex: 'meta_detail',
+      key: 'meta_detail',
+      render: (text) => (
+        <Tooltip title={text} placement="topLeft">
+          <div style={{ maxWidth: 300, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {text || '-'}
+          </div>
+        </Tooltip>
+      ),
     },
     {
       title: 'Action',
@@ -65,14 +69,14 @@ const DataTable = ({ district, schoolCode, barcode }) => {
             type="primary" 
             ghost 
             icon={<EyeOutlined />} 
-            href={pdfFile} 
+            href={record.path} 
             target="_blank"
           >
             View
           </Button>
           <Button 
             icon={<DownloadOutlined />} 
-            href={pdfFile} 
+            href={record.path} 
             target="_blank" 
             download
           >
@@ -88,12 +92,15 @@ const DataTable = ({ district, schoolCode, barcode }) => {
     try {
       const zip = new JSZip();
       
-      const response = await fetch(pdfFile);
-      const blob = await response.blob();
-      
-      rows.forEach(row => {
-        zip.file(`${row.barcode}.pdf`, blob);
-      });
+      for (const row of rows) {
+        try {
+          const response = await fetch(row.path);
+          const blob = await response.blob();
+          zip.file(`${row.ref_no}.pdf`, blob);
+        } catch (err) {
+          console.warn(`Could not fetch PDF for ${row.ref_no}`, err);
+        }
+      }
       
       const content = await zip.generateAsync({ type: 'blob' });
       saveAs(content, zipName);
