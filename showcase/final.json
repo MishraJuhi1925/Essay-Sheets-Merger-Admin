@@ -1,18 +1,34 @@
 [
     {
-        "id": "id_1784090579791_723",
+        "id": "id_1784092357432_90",
         "ref_no": "DEF012",
         "total_pages": 2,
         "meta_detail": "Raju @ Arokia Jesuraj Vs Mrs. V. Victoria | Divorce Act, 1869 (4 of 1869)-Sec.10(x)-Marriage and divorce-Christian-Divorce-Cruelty-Criminal",
-        "path": "../showcase/final_pdfs/DEF012.pdf",
-        "created_at": "2026-07-15T04:42:59.791Z"
+        "path": "/pdfs/DEF012.pdf",
+        "created_at": "2026-07-15T05:12:37.432Z"
     },
     {
-        "id": "id_1784090579812_391",
+        "id": "id_1784092357455_285",
         "ref_no": "GHI345",
         "total_pages": 3,
         "meta_detail": "Mano Dutt & Anr Vs State of U.P. | Indian Penal Code, 1860(45 of 1860) – Sec.100-Indian Evidence Act, 1872(1 of 1872)-Sec.102-Criminal trial | Indian Penal Code, 1860(45 of 1860) – Sec.100-Indian Evidence Act, 1872(1 of 1872)-Sec.102-Criminal trial",
-        "path": "../showcase/final_pdfs/GHI345.pdf",
-        "created_at": "2026-07-15T04:42:59.812Z"
+        "path": "/pdfs/GHI345.pdf",
+        "created_at": "2026-07-15T05:12:37.455Z"
+    },
+    {
+        "id": "id_1784092357483_266",
+        "ref_no": "JKL678",
+        "total_pages": 3,
+        "meta_detail": "Supreme Court Order - Case Document Part 1 | Supreme Court Order - Case Document Part 2 | Supreme Court Order - Case Document Part 3",
+        "path": "/pdfs/JKL678.pdf",
+        "created_at": "2026-07-15T05:12:37.483Z"
+    },
+    {
+        "id": "id_1784092357493_639",
+        "ref_no": "MNO901",
+        "total_pages": 1,
+        "meta_detail": "Dr.Manmohan shing and Anr Vs Dr. Subrahamian swamy",
+        "path": "/pdfs/MNO901.pdf",
+        "created_at": "2026-07-15T05:12:37.493Z"
     }
 ]

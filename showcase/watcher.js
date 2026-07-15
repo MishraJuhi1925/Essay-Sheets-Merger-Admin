@@ -8,10 +8,10 @@ const __dirname = path.dirname(__filename);
 
 const sourceJsonPath = path.join(__dirname, 'source.json');
 const finalJsonPath = path.join(__dirname, 'final.json');
-const finalPdfsDir = path.join(__dirname, 'final_pdfs');
+const finalPdfsDir = path.join(__dirname, '../public/pdfs');
 
 if (!fs.existsSync(finalPdfsDir)) {
-    fs.mkdirSync(finalPdfsDir);
+    fs.mkdirSync(finalPdfsDir, { recursive: true });
 }
 
 // Function to generate PDFs for missing final objects
@@ -49,7 +49,7 @@ function processJSON() {
         console.log(`Found new object [${ref_no}]. Generating PDF in background...`);
         const items = groups[ref_no].sort((a, b) => a.index - b.index);
         
-        const pdfPathRel = `../showcase/final_pdfs/${ref_no}.pdf`;
+        const pdfPathRel = `/pdfs/${ref_no}.pdf`;
         const pdfPathAbs = path.join(finalPdfsDir, `${ref_no}.pdf`);
         
         try {

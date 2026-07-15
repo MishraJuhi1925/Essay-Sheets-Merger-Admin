@@ -30,7 +30,7 @@ const AppLayout = ({ onLogout }) => {
         
         <div className="header-center" style={{ flex: 1, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
           <Title level={5} style={{ margin: 0, color: '#389e0d', fontWeight: 700, letterSpacing: '1px', textAlign: 'center' }}>
-            FOR GOVERMENT USE ONLY
+            FOR GOVERNMENT USE ONLY
           </Title>
         </div>
 

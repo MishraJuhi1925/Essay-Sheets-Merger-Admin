@@ -16,7 +16,7 @@ const FilterToolbar = ({ selectedBarcode, setSelectedBarcode }) => {
         value={selectedBarcode || ''}
         onChange={(e) => setSelectedBarcode(e.target.value)}
         allowClear
-        style={{ maxWidth: 350 }}
+        style={{ maxWidth: '100%' }}
         size="large"
       />
     </div>
